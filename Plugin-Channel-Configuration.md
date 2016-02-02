@@ -4,8 +4,8 @@ Every plugin needs to the set the number of input and output buses.
 A bus is the way to transfer audio data between the plugin and the DAW.
 Each bus contains a layout of channels (mono, stereo, quadraphonic, etc).
 
-Every plugin has already set one input and one output bus. Both of them contain stereo channels.
-However, we can change a bus and also edit their channels
+By default all plugins have one input and one output bus both of which contain stereo channels.
+However, we can change a bus and also edit their channels.
 
 ### **Set channel configuration:**
 The processor contains a struct of audio buses. These are the input and output buses that we can edit by following the next steps.
