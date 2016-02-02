@@ -10,16 +10,16 @@ However, we can change a bus and also edit their channels
 ### **Set channel configuration:**
 The processor contains a struct of audio buses. These are the input and output buses that we can edit by following the next steps.
 
-1 In the constructor of the processor class we can add/remove an input/output bus.
+1. In the constructor of the processor class we can add/remove an input/output bus.
 Note: it is obvious that every plugin must have at least one input and one output buses! So, don't delete them all!
 
-2 Override the setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChannelSet& preferred) method.
+2. Override the setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChannelSet& preferred) method.
 This method is called from the DAW many times for each one of the avalaible buses and sets the layout of its channels.
 
 
 Examples:
 
-1 Plugin Channel Config 
+1. Plugin Channel Config 
 (In, Out) = (Mono, Mono), (In, Out) = (Stereo, Stereo) and (In, Out) = (Mono, Mono->Stereo)
 - We have 3 different channel configurations. So, we can use one bus. 
 However, our processor already contains one bus so we 
@@ -38,7 +38,7 @@ don't have to add/remove any bus in the constructor of the processor.
         return AudioProcessor::setPreferredBusArrangement (isInputBus, busIndex, preferred);
     }
 
-2 Plugin Channel Config (In, Out) = (Mono, Mono) and (In, Out) = (Stereo, Stereo) 
+2. Plugin Channel Config (In, Out) = (Mono, Mono) and (In, Out) = (Stereo, Stereo) 
 - We have 2 different channel configurations. So, we can use one bus. 
 However, our processor already contains one bus so we don't have to add/remove any bus in the costructor of the processor.
 - Our setPreferredBusArrangement method would be
@@ -62,7 +62,7 @@ However, our processor already contains one bus so we don't have to add/remove a
 	    return AudioProcessor::setPreferredBusArrangement (isInputBus, busIndex, preferred);
 	}
 
-3 Plugin Channel Config (In, Out) = (0, Stereo) and (In, Out) = (0, 16xStereo) 
+3. Plugin Channel Config (In, Out) = (0, Stereo) and (In, Out) = (0, 16xStereo) 
 - We have 2 different channel configurations. 
 Here we need 17 output buses with stereo channels.
 So, in the constructor we have to clear the output buses and add 17 output buses.
