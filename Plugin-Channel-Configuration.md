@@ -14,7 +14,7 @@ The processor contains a struct of audio buses. These are the input and output b
 
 **Note**: it is obvious that every plugin must have at least one input and one output buses!
 
-2 Override the setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChannelSet& preferred) method.
+2 Override the setPreferredBusArrangement method.
 This method is called from the DAW many times for each one of the avalaible buses and sets the layout of its channels.
 
 
