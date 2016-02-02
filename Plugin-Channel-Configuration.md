@@ -11,7 +11,8 @@ However, we can change a bus and also edit their channels.
 The processor contains a struct of audio buses. These are the input and output buses that we can edit by following the next steps.
 
 1 In the constructor of the processor class we can add/remove an input/output bus.
-Note: it is obvious that every plugin must have at least one input and one output buses! So, don't delete them all!
+
+**Note**: it is obvious that every plugin must have at least one input and one output buses!
 
 2 Override the setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChannelSet& preferred) method.
 This method is called from the DAW many times for each one of the avalaible buses and sets the layout of its channels.
