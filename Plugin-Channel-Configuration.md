@@ -1,4 +1,4 @@
-**# Plugin Channel Configuration**
+# Plugin Channel Configuration
 
 Every channel has to the set the number of input and output buses.
 A bus is the way to transfer audio data between the plugin and the DAW.
@@ -18,12 +18,14 @@ This method is called from the DAW many times for each one of the avalaible buse
 
 
 Examples:
+
 1. Plugin Channel Config 
 (In, Out) = (Mono, Mono), (In, Out) = (Stereo, Stereo) and (In, Out) = (Mono, Mono->Stereo)
-a.We have 3 different channel configurations. So, we can use one bus. 
+- We have 3 different channel configurations. So, we can use one bus. 
 However, our processor already contains one bus so we 
 don't have to add/remove any bus in the constructor of the processor.
-b. Our setPreferredBusArrangement method would be
+- Our setPreferredBusArrangement method would be
+    
     bool setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChannelSet& preferred) 
     {
        // get the number of all the supported channels (mono, stereo, quadraphonic, 5.1, etc)
@@ -37,53 +39,54 @@ b. Our setPreferredBusArrangement method would be
     }
 
 2. Plugin Channel Config (In, Out) = (Mono, Mono) and (In, Out) = (Stereo, Stereo) 
-a.We have 2 different channel configurations. So, we can use one bus. 
+- We have 2 different channel configurations. So, we can use one bus. 
 However, our processor already contains one bus so we don't have to add/remove any bus in the costructor of the processor.
-b. Our setPreferredBusArrangement method would be
-    bool setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChannelSet& preferred) 
-    {
-	// get the number of all the supported channels (mono, stereo, quadraphonic, 5.1, etc)
-    const int numChannels = preferred.size();
-    
-    // do not allow disabling channels as out input is either Mono or Stereo
-    if (numChannels == 0) return false;
+- Our setPreferredBusArrangement method would be
+	bool setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChannelSet& preferred) 
+	{
+		// get the number of all the supported channels (mono, stereo, quadraphonic, 5.1, etc)
+	    const int numChannels = preferred.size();
+	    
+	    // do not allow disabling channels as out input is either Mono or Stereo
+	    if (numChannels == 0) return false;
 
-    // support only mono and stereo channels
-    if ((numChannels > 2)) return false;
-    
-    // always have the same channel layout on both input and output on the main bus
-        // as we need the input and output channels of each to be equal.
-        if (! AudioProcessor::setPreferredBusArrangement (! isInputBus, busIndex, preferred)) return false;
+	    // support only mono and stereo channels
+	    if ((numChannels > 2)) return false;
+	    
+	    // always have the same channel layout on both input and output on the main bus
+	    // as we need the input and output channels of each to be equal.
+	    if (! AudioProcessor::setPreferredBusArrangement (! isInputBus, busIndex, preferred))
+	        return false;
 
-	// pass the call on to the base class
-        return AudioProcessor::setPreferredBusArrangement (isInputBus, busIndex, preferred);
-    }
+		// pass the call on to the base class
+	    return AudioProcessor::setPreferredBusArrangement (isInputBus, busIndex, preferred);
+	}
 
 3. Plugin Channel Config (In, Out) = (0, Stereo) and (In, Out) = (0, 16xStereo) 
-a.We have 2 different channel configurations. 
+- We have 2 different channel configurations. 
 Here we need 17 output buses with stereo channels.
-So, in the contructor we have to clear the output buses and add 17 output buses.
+So, in the constructor we have to clear the output buses and add 17 output buses.
 
     // Clear the default stereo output bus.
     busArrangement.outputBuses.clear();
  
-    // add  17 output buses.
+ 	// add  17 output buses.
     for (int busNr = 0; busNr < 17; ++busNr)
     {
         busArrangement.outputBuses.add (AudioProcessorBus (String ("Output Bus ") += String (busNr), AudioChannelSet::disabled()));
     }
 
 
-b. Our setPreferredBusArrangement method would be
-    bool setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChannelSet& preferred) 
-    {
-	    // get the number of all the supported channels (mono, stereo, quadraphonic, 5.1, etc)
-        const int numChannels = preferred.size();
-    
-        // suport only stereo buses
-        if ((numChannels != 2)) return false;
-    
-        // pass the call on to the base class
-        return AudioProcessor::setPreferredBusArrangement (isInputBus, busIndex, preferred);
-    }
-
+- Our setPreferredBusArrangement method would be
+        
+	bool setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChannelSet& preferred) 
+	{
+		// get the number of all the supported channels (mono, stereo, quadraphonic, 5.1, etc)
+	    const int numChannels = preferred.size();
+	    
+	    // suport only stereo buses
+	    if ((numChannels != 2)) return false;
+	    
+	    // pass the call on to the base class
+	    return AudioProcessor::setPreferredBusArrangement (isInputBus, busIndex, preferred);
+	}
