@@ -23,8 +23,8 @@ Examples:
 1 Plugin Channel Config 
 (In, Out) = (Mono, Mono), (In, Out) = (Stereo, Stereo) and (In, Out) = (Mono, Mono->Stereo)
 - We have 3 different channel configurations. So, we can use one bus. 
-However, our processor already contains one bus so we 
-don't have to add/remove any bus in the constructor of the processor.
+However, our processor already contains one bus so we will just edit its channels layout.
+
 - Our setPreferredBusArrangement method would be
     
         bool setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChannelSet& preferred) 
@@ -32,16 +32,16 @@ don't have to add/remove any bus in the constructor of the processor.
         // get the number of all the supported channels (mono, stereo, quadraphonic, 5.1, etc)
         const int numChannels = preferred.size();
     
-        // do not allow disabling channels as out input is either Mono or Stereo
+        // do not allow disabling channels as the input and output is either Mono or Stereo
         if (numChannels == 0) return false;
     
-        // pass the call on to the base class	
+        // pass the call to the base class	
         return AudioProcessor::setPreferredBusArrangement (isInputBus, busIndex, preferred);
         }
 
 2 Plugin Channel Config (In, Out) = (Mono, Mono) and (In, Out) = (Stereo, Stereo) 
 - We have 2 different channel configurations. So, we can use one bus. 
-However, our processor already contains one bus so we don't have to add/remove any bus in the costructor of the processor.
+
 - Our setPreferredBusArrangement method would be
 	
         bool setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChannelSet& preferred) 
@@ -56,8 +56,8 @@ However, our processor already contains one bus so we don't have to add/remove a
         // support only mono and stereo channels
         if ((numChannels > 2)) return false;
 	    
-        // always have the same channel layout on both input and output on the main bus
-        // as we need the input and output channels of each to be equal.
+        // we also have the same channel layout on both input and output on the main bus
+        // so we need the channels of the input and output buses to be equal.
         if (! AudioProcessor::setPreferredBusArrangement (! isInputBus, busIndex, preferred))
               return false;
 
@@ -69,7 +69,7 @@ However, our processor already contains one bus so we don't have to add/remove a
 
 3 Plugin Channel Config (In, Out) = (0, Stereo) and (In, Out) = (0, 16xStereo) 
 - We have 2 different channel configurations. 
-Here we need 17 output buses with stereo channels.
+In this example we need 17 output buses with stereo channels.
 So, in the constructor we have to clear the output buses and add 17 output buses.
 
         // Clear the default stereo output bus.
@@ -90,7 +90,7 @@ So, in the constructor we have to clear the output buses and add 17 output buses
 	    // get the number of all the supported channels (mono, stereo, quadraphonic, 5.1, etc)
 	    const int numChannels = preferred.size();
 	    
-	    // suport only stereo buses
+	    // support only stereo buses
             if ((numChannels != 2)) return false;
 	    
 	    // pass the call on to the base class
