@@ -76,6 +76,7 @@ So, in the contructor we have to clear the output buses and add 17 output buses.
 
 
 b. Our setPreferredBusArrangement method would be
+`
 bool setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChannelSet& preferred) 
 {
 	// get the number of all the supported channels (mono, stereo, quadraphonic, 5.1, etc)
@@ -87,6 +88,4 @@ bool setPreferredBusArrangement (bool isInputBus, int busIndex, const AudioChann
     // pass the call on to the base class
     return AudioProcessor::setPreferredBusArrangement (isInputBus, busIndex, preferred);
 }
-
-
-`kjjkhjhkjh`
+`
