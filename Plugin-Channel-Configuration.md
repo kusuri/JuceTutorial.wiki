@@ -96,3 +96,5 @@ So, in the constructor we have to clear the output buses and add 17 output buses
 	    // pass the call on to the base class
 	    return AudioProcessor::setPreferredBusArrangement (isInputBus, busIndex, preferred);
 	    }
+
+http://www.juce.com/forum/topic/ultimate-juce-41-multibus-guide
