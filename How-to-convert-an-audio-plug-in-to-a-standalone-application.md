@@ -13,7 +13,7 @@
 
     - Create
 >```c++
-PropertySet* defaultSet;
+PropertySet* defaultSet = nullptr;
 
     - In private data add:
 >```c++
